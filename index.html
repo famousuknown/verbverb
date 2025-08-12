@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Русские глаголы с падежами - Компактная таблица</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        .legend {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .legend h3 {
+            margin: 0 0 10px 0;
+            color: #2d3748;
+        }
+        
+        .cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 8px;
+            font-size: 13px;
+        }
+        
+        .case {
+            padding: 5px 8px;
+            border-radius: 4px;
+            background: #e2e8f0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        .verb-ru {
+            font-weight: 600;
+            color: #2d3748;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        
+        .verb-en {
+            color: #4a5568;
+            font-style: italic;
+        }
+        
+        .case-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            min-width: 45px;
+            text-align: center;
+        }
+        
+        .rod { background: #fed7d7; color: #c53030; }
+        .dat { background: #c6f6d5; color: #276749; }
+        .vin { background: #bee3f8; color: #2c5282; }
+        .tvor { background: #faf089; color: #744210; }
+        .pred { background: #e9d8fd; color: #553c9a; }
+        .mult { background: #fed7c3; color: #c05621; }
+        
+        .verb-rod { 
+            border-left: 4px solid #c53030;
+            background: linear-gradient(90deg, rgba(254, 215, 215, 0.3) 0%, transparent 15%);
+        }
+        .verb-dat { 
+            border-left: 4px solid #276749;
+            background: linear-gradient(90deg, rgba(198, 246, 213, 0.3) 0%, transparent 15%);
+        }
+        .verb-vin { 
+            border-left: 4px solid #2c5282;
+            background: linear-gradient(90deg, rgba(190, 227, 248, 0.3) 0%, transparent 15%);
+        }
+        .verb-tvor { 
+            border-left: 4px solid #744210;
+            background: linear-gradient(90deg, rgba(250, 240, 137, 0.3) 0%, transparent 15%);
+        }
+        .verb-pred { 
+            border-left: 4px solid #553c9a;
+            background: linear-gradient(90deg, rgba(233, 216, 253, 0.3) 0%, transparent 15%);
+        }
+        .verb-mult { 
+            border-left: 4px solid #c05621;
+            background: linear-gradient(90deg, rgba(254, 215, 195, 0.3) 0%, transparent 15%);
+        }
+        
+        .questions {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 13px;
+        }
+        
+        .example {
+            font-style: italic;
+            color: #2d3748;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+        
+        .special-constructions {
+            margin-top: 30px;
+            background: #f0fff4;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #48bb78;
+        }
+        
+        .special-constructions h3 {
+            color: #276749;
+            margin: 0 0 15px 0;
+        }
+        
+        .construction {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .construction-ru {
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .construction-en {
+            color: #4a5568;
+            font-style: italic;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Русские глаголы с падежами</h1>
+        
+        <div class="legend">
+            <h3>Обозначения падежей:</h3>
+            <div class="cases">
+                <div class="case"><span class="case-badge rod">РОД</span> - Родительный (кого? чего?)</div>
+                <div class="case"><span class="case-badge dat">ДАТ</span> - Дательный (кому? чему?)</div>
+                <div class="case"><span class="case-badge vin">ВИН</span> - Винительный (кого? что?)</div>
+                <div class="case"><span class="case-badge tvor">ТВОР</span> - Творительный (кем? чем?)</div>
+                <div class="case"><span class="case-badge pred">ПРЕД</span> - Предложный (о ком? о чём?)</div>
+                <div class="case"><span class="case-badge mult">МНОЖ</span> - Множественные</div>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%">Глагол</th>
+                    <th style="width: 20%">Перевод</th>
+                    <th style="width: 10%">Падеж</th>
+                    <th style="width: 50%">Вопросы и примеры</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td class="verb-ru verb-rod">беречься от</td><td class="verb-en">to beware of</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">беречься врага, беречься болезни</span></td></tr>
+                <tr><td class="verb-ru verb-vin">благодарить</td><td class="verb-en">to thank</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">благодарить учителя, благодарить судьбу</span></td></tr>
+                <tr><td class="verb-ru verb-vin">болеть за</td><td class="verb-en">to root for</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">болеть за друга, болеть за команду</span></td></tr>
+                <tr><td class="verb-ru verb-rod">бояться</td><td class="verb-en">to be afraid of</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">бояться собаки, бояться темноты</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">быть</td><td class="verb-en">to be</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">быть врачом, быть умным</span></td></tr>
+                
+                <tr><td class="verb-ru verb-dat">верить</td><td class="verb-en">to believe</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">верить другу, верить науке</span></td></tr>
+                <tr><td class="verb-ru verb-vin">видеть</td><td class="verb-en">to see</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">видеть собаку, видеть проблему</span></td></tr>
+                <tr><td class="verb-ru verb-vin">винить</td><td class="verb-en">to blame</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">винить себя, винить обстоятельства</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">владеть</td><td class="verb-en">to own</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">владеть рабами, владеть домом</span></td></tr>
+                <tr><td class="verb-ru verb-pred">вспоминать о</td><td class="verb-en">to remember</td><td><span class="case-badge pred">ПРЕД</span></td><td><span class="questions">о ком? о чём?</span><span class="example">вспоминать о маме, вспоминать о детстве</span></td></tr>
+                
+                <tr><td class="verb-ru verb-pred">говорить о</td><td class="verb-en">to speak</td><td><span class="case-badge pred">ПРЕД</span></td><td><span class="questions">о ком? о чём?</span><span class="example">говорить о коллеге, говорить о работе</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">гордиться</td><td class="verb-en">to be proud of</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">гордиться сыном, гордиться успехом</span></td></tr>
+                
+                <tr><td class="verb-ru verb-dat">давать</td><td class="verb-en">to give</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">давать маме, давать телу</span></td></tr>
+                <tr><td class="verb-ru verb-dat">дарить</td><td class="verb-en">to gift</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">дарить маме, дарить сердцу</span></td></tr>
+                <tr><td class="verb-ru verb-rod">достигать</td><td class="verb-en">to achieve</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">достигать учителя, достигать цели</span></td></tr>
+                <tr><td class="verb-ru verb-dat">доверять</td><td class="verb-en">to trust</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">доверять врачу, доверять интуиции</span></td></tr>
+                <tr><td class="verb-ru verb-pred">думать о</td><td class="verb-en">to think</td><td><span class="case-badge pred">ПРЕД</span></td><td><span class="questions">о ком? о чём?</span><span class="example">думать о маме, думать о будущем</span></td></tr>
+                
+                <tr><td class="verb-ru verb-rod">ждать</td><td class="verb-en">to wait for</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">ждать учителя, ждать автобуса</span></td></tr>
+                <tr><td class="verb-ru verb-rod">желать</td><td class="verb-en">to wish</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">желать друга, желать счастья</span></td></tr>
+                <tr><td class="verb-ru verb-dat">жертвовать</td><td class="verb-en">to donate</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">жертвовать детям, жертвовать храму</span></td></tr>
+                
+                <tr><td class="verb-ru verb-rod">забывать</td><td class="verb-en">to forget</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">забывать друзей, забывать имена</span></td></tr>
+                <tr><td class="verb-ru verb-pred">забывать о</td><td class="verb-en">to forget</td><td><span class="case-badge pred">ПРЕД</span></td><td><span class="questions">о ком? о чём?</span><span class="example">забывать о друге, забывать о встрече</span></td></tr>
+                <tr><td class="verb-ru verb-dat">завидовать</td><td class="verb-en">to envy</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">завидовать соседу, завидовать успеху</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">заниматься</td><td class="verb-en">to be engaged in</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">заниматься ребёнком, заниматься спортом</span></td></tr>
+                <tr><td class="verb-ru verb-rod">заслуживать</td><td class="verb-en">to deserve</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">заслуживать учителя, заслуживать похвалы</span></td></tr>
+                <tr><td class="verb-ru verb-vin">защищать</td><td class="verb-en">to protect</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">защищать детей, защищать права</span></td></tr>
+                <tr><td class="verb-ru verb-dat">звонить</td><td class="verb-en">to call</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">звонить маме, звонить врачу</span></td></tr>
+                <tr><td class="verb-ru verb-rod">знать</td><td class="verb-en">to know</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? что?</span><span class="example">знать учителя, знать правду</span></td></tr>
+                
+                <tr><td class="verb-ru verb-rod">избегать</td><td class="verb-en">to avoid</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">избегать соседа, избегать проблем</span></td></tr>
+                <tr><td class="verb-ru verb-rod">иметь</td><td class="verb-en">to have</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? что?</span><span class="example">иметь сына, иметь право</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">интересоваться</td><td class="verb-en">to be interested in</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">интересоваться учителем, интересоваться музыкой</span></td></tr>
+                <tr><td class="verb-ru verb-rod">искать</td><td class="verb-en">to search for</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">искать друга, искать работу</span></td></tr>
+                
+                <tr><td class="verb-ru verb-tvor">казаться</td><td class="verb-en">to seem</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">казаться учителем, казаться умным</span></td></tr>
+                <tr><td class="verb-ru verb-rod">касаться</td><td class="verb-en">to concern</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">касаться учителя, касаться темы</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">командовать</td><td class="verb-en">to command</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">командовать солдатами, командовать армией</span></td></tr>
+                
+                <tr><td class="verb-ru verb-rod">лишать</td><td class="verb-en">to deprive</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">лишать сына, лишать права</span></td></tr>
+                <tr><td class="verb-ru verb-dat verb-vin">любить</td><td class="verb-en">to love</td><td><span class="case-badge dat">ДАТ</span>/<span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">любить маму, любить музыку</span></td></tr>
+                
+                <tr><td class="verb-ru verb-pred">мечтать о</td><td class="verb-en">to dream</td><td><span class="case-badge pred">ПРЕД</span></td><td><span class="questions">о ком? о чём?</span><span class="example">мечтать о принце, мечтать о путешествии</span></td></tr>
+                <tr><td class="verb-ru verb-rod">мочь</td><td class="verb-en">can, to be able to</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? что?</span><span class="example">мочь плавать, мочь работать</span></td></tr>
+                
+                <tr><td class="verb-ru verb-vin">наказывать</td><td class="verb-en">to punish</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">наказывать ребёнка, наказывать преступление</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">наслаждаться</td><td class="verb-en">to enjoy</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">наслаждаться обществом, наслаждаться музыкой</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">называться</td><td class="verb-en">to be called</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">называться учителем, называться именем</span></td></tr>
+                <tr><td class="verb-ru verb-dat verb-vin">ненавидеть</td><td class="verb-en">to hate</td><td><span class="case-badge dat">ДАТ</span>/<span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">ненавидеть врага, ненавидеть ложь</span></td></tr>
+                <tr><td class="verb-ru verb-dat">нравиться</td><td class="verb-en">to please</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">нравиться девушке, нравиться сердцу</span></td></tr>
+                
+                <tr><td class="verb-ru verb-vin">обвинять</td><td class="verb-en">to accuse</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">обвинять соседа, обвинять систему</span></td></tr>
+                <tr><td class="verb-ru verb-rod verb-tvor">обладать</td><td class="verb-en">to possess</td><td><span class="case-badge rod">РОД</span>/<span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">обладать рабом, обладать талантом</span></td></tr>
+                <tr><td class="verb-ru verb-dat">объяснять</td><td class="verb-en">to explain</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">объяснять студентам, объяснять уму</span></td></tr>
+                <tr><td class="verb-ru verb-rod">опасаться</td><td class="verb-en">to fear</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">опасаться врага, опасаться опасности</span></td></tr>
+                <tr><td class="verb-ru verb-vin">оправдывать</td><td class="verb-en">to justify</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">оправдывать друга, оправдывать поступок</span></td></tr>
+                <tr><td class="verb-ru verb-dat">отправлять</td><td class="verb-en">to send</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">отправлять маме, отправлять адресату</span></td></tr>
+                
+                <tr><td class="verb-ru verb-mult">писать</td><td class="verb-en">to write</td><td><span class="case-badge mult">МНОЖ</span></td><td><span class="questions">кого? что? кому? чему?</span><span class="example">писать письмо другу, писать книгу</span></td></tr>
+                <tr><td class="verb-ru verb-dat">показывать</td><td class="verb-en">to show</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">показывать детям, показывать миру</span></td></tr>
+                <tr><td class="verb-ru verb-dat">поклоняться</td><td class="verb-en">to worship</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">поклоняться богу, поклоняться идолу</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">пользоваться</td><td class="verb-en">to use</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">пользоваться помощником, пользоваться компьютером</span></td></tr>
+                <tr><td class="verb-ru verb-rod">помнить</td><td class="verb-en">to remember</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? что?</span><span class="example">помнить маму, помнить детство</span></td></tr>
+                <tr><td class="verb-ru verb-dat verb-vin">помогать</td><td class="verb-en">to help</td><td><span class="case-badge dat">ДАТ</span>/<span class="case-badge vin">ВИН</span></td><td><span class="questions">кому? что?</span><span class="example">помогать маме, помогать дело</span></td></tr>
+                <tr><td class="verb-ru verb-vin">понимать</td><td class="verb-en">to understand</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">понимать учителя, понимать урок</span></td></tr>
+                <tr><td class="verb-ru verb-vin">поддерживать</td><td class="verb-en">to support</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">поддерживать друга, поддерживать идею</span></td></tr>
+                <tr><td class="verb-ru verb-dat">подражать</td><td class="verb-en">to imitate</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">подражать учителю, подражать стилю</span></td></tr>
+                <tr><td class="verb-ru verb-dat">подчиняться</td><td class="verb-en">to obey</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">подчиняться начальнику, подчиняться закону</span></td></tr>
+                <tr><td class="verb-ru verb-dat">принадлежать</td><td class="verb-en">to belong to</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">принадлежать семье, принадлежать дому</span></td></tr>
+                <tr><td class="verb-ru verb-rod">просить</td><td class="verb-en">to ask for</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">просить учителя, просить помощи</span></td></tr>
+                <tr><td class="verb-ru verb-vin">прощать</td><td class="verb-en">to forgive</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">прощать друга, прощать ошибки</span></td></tr>
+                
+                <tr><td class="verb-ru verb-tvor">работать</td><td class="verb-en">to work</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">работать врачом, работать руками</span></td></tr>
+                <tr><td class="verb-ru verb-vin">ранить</td><td class="verb-en">to wound</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">ранить солдата, ранить сердце</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">распоряжаться</td><td class="verb-en">to manage</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">распоряжаться людьми, распоряжаться деньгами</span></td></tr>
+                <tr><td class="verb-ru verb-dat">рассказывать</td><td class="verb-en">to tell</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">рассказывать детям, рассказывать миру</span></td></tr>
+                <tr><td class="verb-ru verb-pred">рассказывать о</td><td class="verb-en">to tell about</td><td><span class="case-badge pred">ПРЕД</span></td><td><span class="questions">о ком? о чём?</span><span class="example">рассказывать о друге, рассказывать о поездке</span></td></tr>
+                <tr><td class="verb-ru verb-vin verb-tvor">рисовать</td><td class="verb-en">to draw</td><td><span class="case-badge vin">ВИН</span>/<span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кого? что? кем? чем?</span><span class="example">рисовать девушку карандашом, рисовать картину кистью</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">руководить</td><td class="verb-en">to lead</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">руководить людьми, руководить командой</span></td></tr>
+                
+                <tr><td class="verb-ru verb-dat">следовать</td><td class="verb-en">to follow</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">следовать учителю, следовать правилам</span></td></tr>
+                <tr><td class="verb-ru verb-vin">слушать</td><td class="verb-en">to listen to</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">слушать учителя, слушать музыку</span></td></tr>
+                <tr><td class="verb-ru verb-vin">слышать</td><td class="verb-en">to hear</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">слышать соседа, слышать голос</span></td></tr>
+                <tr><td class="verb-ru verb-vin">смотреть</td><td class="verb-en">to watch</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">смотреть актёра, смотреть телевизор</span></td></tr>
+                <tr><td class="verb-ru verb-dat">советовать</td><td class="verb-en">to advise</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">советовать другу, советовать уму</span></td></tr>
+                <tr><td class="verb-ru verb-dat">сопротивляться</td><td class="verb-en">to resist</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">сопротивляться врагу, сопротивляться злу</span></td></tr>
+                <tr><td class="verb-ru verb-vin">спасать</td><td class="verb-en">to save</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">спасать людей, спасать жизнь</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">стать</td><td class="verb-en">to become</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">стать учителем, стать умным</span></td></tr>
+                <tr><td class="verb-ru verb-rod">стоить</td><td class="verb-en">to cost</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">стоить усилий, стоить денег</span></td></tr>
+                <tr><td class="verb-ru verb-rod">стыдиться</td><td class="verb-en">to be ashamed of</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">стыдиться родителей, стыдиться поступка</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">считаться</td><td class="verb-en">to be considered</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">считаться учителем, считаться экспертом</span></td></tr>
+                
+                <tr><td class="verb-ru verb-rod">требовать</td><td class="verb-en">to demand</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">требовать учителя, требовать ответа</span></td></tr>
+                <tr><td class="verb-ru verb-dat">требоваться</td><td class="verb-en">to be required</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">требоваться студенту, требоваться делу</span></td></tr>
+                
+                <tr><td class="verb-ru verb-vin">убивать</td><td class="verb-en">to kill</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">убивать врага, убивать время</span></td></tr>
+                <tr><td class="verb-ru verb-vin">уважать</td><td class="verb-en">to respect</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">уважать старших, уважать закон</span></td></tr>
+                <tr><td class="verb-ru verb-dat">удаваться</td><td class="verb-en">to succeed</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">удаваться студенту, удаваться делу</span></td></tr>
+                <tr><td class="verb-ru verb-dat">улыбаться</td><td class="verb-en">to smile</td><td><span class="case-badge dat">ДАТ</span></td><td><span class="questions">кому? чему?</span><span class="example">улыбаться ребёнку, улыбаться солнцу</span></td></tr>
+                <tr><td class="verb-ru verb-rod">уметь</td><td class="verb-en">to be able to</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? что?</span><span class="example">уметь готовить, уметь плавать</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">управлять</td><td class="verb-en">to manage</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">управлять людьми, управлять машиной</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">увлекаться</td><td class="verb-en">to be fond of</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">увлекаться учителем, увлекаться спортом</span></td></tr>
+                
+                <tr><td class="verb-ru verb-rod">хватать</td><td class="verb-en">to be enough</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">хватать людей, хватать времени</span></td></tr>
+                <tr><td class="verb-ru verb-tvor">хвастаться</td><td class="verb-en">to boast</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">хвастаться сыном, хвастаться успехом</span></td></tr>
+                <tr><td class="verb-ru verb-rod">хотеть</td><td class="verb-en">to want</td><td><span class="case-badge rod">РОД</span></td><td><span class="questions">кого? чего?</span><span class="example">хотеть учителя, хотеть мира</span></td></tr>
+                
+                <tr><td class="verb-ru verb-vin">ценить</td><td class="verb-en">to value</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">ценить друга, ценить дружбу</span></td></tr>
+                <tr><td class="verb-ru verb-vin">читать</td><td class="verb-en">to read</td><td><span class="case-badge vin">ВИН</span></td><td><span class="questions">кого? что?</span><span class="example">читать автора, читать книгу</span></td></tr>
+                
+                <tr><td class="verb-ru verb-tvor">являться</td><td class="verb-en">to be, to appear</td><td><span class="case-badge tvor">ТВОР</span></td><td><span class="questions">кем? чем?</span><span class="example">являться учителем, являться студентом</span></td></tr>
